@@ -22,7 +22,12 @@ function highlight(){
     link.removeAttribute('aria-current')
   }
   if (innerHeight + scrollY >= root.scrollHeight - 2) selected = links.at(-1)
-  if (location.hash === '#teaching' && Math.abs($('#teaching').getBoundingClientRect().top-$('#honors').getBoundingClientRect().top)<2 && selected.hash === '#honors') selected = links[3]
+  const requested = links.find(link => link.hash === location.hash)
+  if (requested) {
+    const rect = $(requested.hash).getBoundingClientRect()
+    const active = $(selected.hash).getBoundingClientRect()
+    if (rect.bottom > 100 && rect.top < innerHeight && (Math.abs(rect.top - active.top) < 2 || innerHeight + scrollY >= root.scrollHeight - 2)) selected = requested
+  }
   selected.setAttribute('aria-current','location')
 }
 function labels() {
