@@ -26,7 +26,7 @@ function highlight(){
   if (requested) {
     const rect = $(requested.hash).getBoundingClientRect()
     const active = $(selected.hash).getBoundingClientRect()
-    if (rect.bottom > 100 && rect.top < innerHeight && (Math.abs(rect.top - active.top) < 2 || innerHeight + scrollY >= root.scrollHeight - 2)) selected = requested
+    if (rect.top >= 0 && rect.top < innerHeight && (Math.abs(rect.top - active.top) < 2 || innerHeight + scrollY >= root.scrollHeight - 2)) selected = requested
   }
   selected.setAttribute('aria-current','location')
 }
