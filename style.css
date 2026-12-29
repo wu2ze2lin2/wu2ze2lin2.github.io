@@ -59,7 +59,7 @@ h1 small{font:500 .56em/1.2 'KaiTi','Songti SC',serif;letter-spacing:.04em;color
 @media(min-width:701px){#news{padding-top:5px}}
 .bio{font-size:.9325rem;line-height:1.63;letter-spacing:-.005em;text-align:left;margin:18px auto 0;max-width:290px}
 :lang(zh-CN) .bio{line-height:1.8;text-align:justify}
-#service{border-bottom:0}
+.content>.block:last-child{border-bottom:0}
 .split,#research .bullets{margin-top:17px}
 .heading,dialog>div:first-child{justify-content:space-between;gap:18px}
 h2{font-size:2rem;letter-spacing:-.032em;line-height:1.24;gap:13px;justify-content:flex-start}
