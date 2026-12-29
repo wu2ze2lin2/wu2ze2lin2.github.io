@@ -17,8 +17,9 @@ document.addEventListener('keydown', e => {
 const links = all('nav a')
 function highlight(){
   let selected = links[0]
+  const threshold = $('header').getBoundingClientRect().bottom + 8
   for(const link of links) {
-    if($(link.hash).getBoundingClientRect().top < 140) selected = link
+    if($(link.hash).getBoundingClientRect().top < threshold) selected = link
     link.removeAttribute('aria-current')
   }
   if (innerHeight + scrollY >= root.scrollHeight - 2) selected = links.at(-1)
